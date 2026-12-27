@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this overview, verification scripts, or data, please cite it as below."
+title: "Six Algebraic Lifts on a Directed Octet-Truss Lattice Family: An Overview of Critical Thresholds, Spectral Structure, and Exact Limits"
+abstract: "A compact overview of the 12 Zenodo preprints in the Octet-Pascal-Research program, organized across 6 algebraic and operator families on a family of related directed lattices centered on Z_>=0^3 with body-diagonal coupling (1,1,1), together with exact symbolic and rational boundary remarks and five falsifiable open problems."
+authors:
+  - family-names: "Costumero Burgos"
+    given-names: "José Luis"
+    orcid: "https://orcid.org/0009-0009-6913-6954"
+keywords:
+  - "Octet Truss"
+  - "ACSV"
+  - "Gillis-Reznick-Zeilberger family"
+  - "non-Hermitian transfer operators"
+  - "Temperley-Lieb algebra"
+  - "combinatorial tomography"
+  - "tropical percolation"
+  - "impartial games"
+license: "CC-BY-4.0"
+version: "1.0.0"
+date-released: "2026-12-27"
+repository-code: "https://github.com/jlcostumero/Octet-Pascal-Unified-Framework"
+related-identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25465861"
+    relation: references
+  - type: doi
+    value: "10.5281/zenodo.25466122"
+    relation: references
+  - type: doi
+    value: "10.5281/zenodo.25501660"
+    relation: references
+  - type: doi
+    value: "10.5281/zenodo.25541019"
+    relation: references
+  - type: doi
+    value: "10.5281/zenodo.25627288"
+    relation: references
+  - type: doi
+    value: "10.5281/zenodo.25595735"
+    relation: references
+  - type: doi
+    value: "10.5281/zenodo.25635707"
+    relation: references
+  - type: doi
+    value: "10.5281/zenodo.25641576"
+    relation: references
+  - type: doi
+    value: "10.5281/zenodo.25612085"
+    relation: references
+  - type: doi
+    value: "10.5281/zenodo.25654128"
+    relation: references
+  - type: doi
+    value: "10.5281/zenodo.25651906"
+    relation: references
+  - type: doi
+    value: "10.5281/zenodo.25637299"
+    relation: references

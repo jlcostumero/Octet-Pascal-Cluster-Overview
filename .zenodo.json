@@ -1,0 +1,40 @@
+{
+  "title": "Six Algebraic Lifts on a Directed Octet-Truss Lattice Family: An Overview of Critical Thresholds, Spectral Structure, and Exact Limits",
+  "description": "A compact overview of the 12 Zenodo preprints in the Octet-Pascal-Research program, organized across 6 algebraic and operator families on a family of related directed lattices centered on Z_>=0^3 with body-diagonal coupling (1,1,1), together with exact symbolic and rational boundary remarks and five falsifiable open problems.",
+  "creators": [
+    {
+      "name": "Costumero Burgos, José Luis",
+      "orcid": "0009-0009-6913-6954"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-27",
+  "keywords": [
+    "Octet Truss",
+    "ACSV",
+    "Gillis-Reznick-Zeilberger family",
+    "non-Hermitian transfer operators",
+    "Temperley-Lieb algebra",
+    "combinatorial tomography",
+    "tropical percolation",
+    "impartial games"
+  ],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25465861", "scheme": "doi", "relation": "references"},
+    {"identifier": "10.5281/zenodo.25466122", "scheme": "doi", "relation": "references"},
+    {"identifier": "10.5281/zenodo.25501660", "scheme": "doi", "relation": "references"},
+    {"identifier": "10.5281/zenodo.25541019", "scheme": "doi", "relation": "references"},
+    {"identifier": "10.5281/zenodo.25627288", "scheme": "doi", "relation": "references"},
+    {"identifier": "10.5281/zenodo.25595735", "scheme": "doi", "relation": "references"},
+    {"identifier": "10.5281/zenodo.25635707", "scheme": "doi", "relation": "references"},
+    {"identifier": "10.5281/zenodo.25641576", "scheme": "doi", "relation": "references"},
+    {"identifier": "10.5281/zenodo.25612085", "scheme": "doi", "relation": "references"},
+    {"identifier": "10.5281/zenodo.25654128", "scheme": "doi", "relation": "references"},
+    {"identifier": "10.5281/zenodo.25651906", "scheme": "doi", "relation": "references"},
+    {"identifier": "10.5281/zenodo.25637299", "scheme": "doi", "relation": "references"}
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open"
+}

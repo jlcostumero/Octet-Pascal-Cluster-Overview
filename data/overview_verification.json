@@ -1,0 +1,77 @@
+{
+  "study_id": "OP-2026-FIN",
+  "cluster_published_studies": 12,
+  "cluster_families": 6,
+  "retired_fused_studies": 3,
+  "note_01b": {
+    "a1_symbolic_franel_diff": 0,
+    "a1_exact_checked_m_max": 25,
+    "exact_rational_m_max": 40,
+    "exact_rational_total_pairs": 860,
+    "exact_rational_all_strictly_below_cp_low": true,
+    "exact_rational_max_ratio_to_cp_low": 0.9944913202872155,
+    "exact_rational_max_pair": [
+      40,
+      1
+    ]
+  },
+  "note_02": {
+    "mobius_symbolic_diff": 0,
+    "alpha_at_s_half": 4,
+    "alpha_at_s_one": 0,
+    "szego_scaling_verified": true,
+    "beta_minus1_identity_diff": 0,
+    "dixon_diagonal_checked_m_max": 12
+  },
+  "note_11": {
+    "P_two_thirds_factorization_verified": true,
+    "torus_L18_nullities": {
+      "RH_0": 35,
+      "RH_2": 26,
+      "RH_4": 18
+    },
+    "open_boundary_strictly_block_triangular": true,
+    "open_boundary_spectrum_max_err": 0.0
+  },
+  "note_12": {
+    "N": 12,
+    "K": 220,
+    "M": 55,
+    "canonical_base_columns_verified": true,
+    "subregions": {
+      "disk_R1": {
+        "nodes": 7,
+        "rank": 7,
+        "w_causal": 109,
+        "w1_Z": 109,
+        "z_max": 9
+      },
+      "disk_R2": {
+        "nodes": 19,
+        "rank": 19,
+        "w_causal": 154,
+        "w1_Z": 154,
+        "z_max": 9
+      },
+      "disk_R3": {
+        "nodes": 37,
+        "rank": 37,
+        "w_causal": 190,
+        "w1_Z": 190,
+        "z_max": 9
+      },
+      "corner_L3": {
+        "nodes": 6,
+        "rank": 6,
+        "w_causal": 52,
+        "w1_Z": 52,
+        "z_max": 9
+      }
+    }
+  },
+  "note_08": {
+    "DB_vanishes_on_locus": true,
+    "grad_DB_vanishes_on_locus": true,
+    "locus_equation": "X = Y = (1 - Z)/2, Z^2 - Z - 2t/(t^2 + 1) = 0"
+  }
+}

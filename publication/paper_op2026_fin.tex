@@ -1,0 +1,340 @@
+% ============================================================================
+% OP-2026-FIN — Program Overview & Technical Synthesis (Octet-Pascal-Research)
+% Compact English Overview (6 algebraic families, 12 published Zenodo preprints).
+% All computed values from metrics_macros.tex (SSOT).
+% Compilation: Tectonic.
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.1cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{array}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage{siunitx}
+\sisetup{round-mode=places,round-precision=4}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=MidnightBlue,
+            urlcolor=MidnightBlue,
+            pdfauthor={José Luis Costumero Burgos},
+            pdftitle={Six Algebraic Lifts on a Directed Octet-Truss Lattice Family: An Overview of Critical Thresholds, Spectral Structure, and Exact Limits}]{hyperref}
+
+% Mathematical environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% SSOT alphabetical macros generated from summary_metrics.json
+\input{metrics_macros.tex}
+
+% Helper formatting
+\newcommand{\fix}[1]{\num[round-mode=places,round-precision=4]{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\tDelta}{\widetilde{\Delta}}
+
+% Headers & footers
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Program Overview $\cdot$ Octet-Pascal-Research}}
+\fancyhead[R]{\small \textbf{OP-2026-FIN} $\cdot$ December 27, 2026}
+\fancyfoot[L]{\small \textit{JL Costumero Burgos $\cdot$ Six Algebraic Lifts on a Directed Lattice Family}}
+\fancyfoot[R]{\small Page \thepage}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.5pt}
+\emergencystretch 4em
+\captionsetup{font=small,labelfont=bf}
+
+\begin{document}
+
+% --- METADATA HEADER ---
+\begin{flushleft}
+{\footnotesize \textbf{WORKING PAPER SERIES $\cdot$ OCTET-PASCAL RESEARCH CLUSTER} $\cdot$ \textbf{OP-2026-FIN (OVERVIEW)}} \\
+{\footnotesize Date: December 27, 2026 $\cdot$ Preprint v1.0 $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.5em}
+\hrule height 1.2pt
+\vspace{0.9em}
+
+% --- TITLE & AUTHOR ---
+\begin{center}
+{\LARGE \textbf{Six Algebraic Lifts on a Directed Octet-Truss Lattice Family: An Overview of Critical Thresholds, Spectral Structure, and Exact Limits}}\\[0.7em]
+{\normalsize \textbf{Jos\'e Luis Costumero Burgos}\footnote{Independent Researcher, Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. Verification scripts, unit tests, and SHA-256 manifests are archived at \url{https://github.com/jlcostumero/Octet-Pascal-Unified-Framework}.}}\\[0.3em]
+{\small \textit{Independent Mathematical Research $\cdot$ Madrid, Spain}}\\[0.3em]
+{\small December 27, 2026}
+\end{center}
+\vspace{0.7em}
+
+% --- CONCISE ABSTRACT (~120 WORDS) ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+This article provides a compact overview of the \ValClusterPublishedStudies{} Zenodo preprints in the \texttt{Octet-Pascal-Research} program, organized into \ValClusterFamilies{} algebraic and operator families on a family of related directed lattices centered on $\Z_{\ge 0}^3$ with body-diagonal coupling $(1,1,1)$.
+We index all \ValClusterPublishedStudies{} Concept DOIs, thresholds, and domain variations (including the $d$-dimensional and non-diagonal exceptions), synthesize the main results and technical caveats across the scalar, spectral, inverse, unitary, Temperley--Lieb, and tropical/game-theoretic sectors, and record exact boundary remarks on M\"obius reductions, absorbing-sink spectra, and noiseless partial-boundary tomography.
+We close with five falsifiable open problems, noting that the underlying preprints await independent external peer review.
+\vspace{0.4em}
+
+\noindent\textbf{Keywords:} Octet Truss directed lattice; analytic combinatorics in several variables (ACSV); Gillis--Reznick--Zeilberger family; non-Hermitian transfer operators; Temperley--Lieb algebra $TL_3(d)$; combinatorial tomography; tropical percolation; impartial games. \\
+\noindent\textbf{MSC 2020:} 05A16, 05A15, 32A27, 20F36, 47A10, 91A46.
+\end{minipage}
+\end{center}
+\vspace{0.6em}
+\hrule height 0.6pt
+\vspace{0.8em}
+
+% ============================================================================
+\section{Scope, Lattice Geometry, and Epistemic Taxonomy}
+\label{sec:intro}
+
+The \texttt{Octet-Pascal-Research} program comprises \ValClusterPublishedStudies{} openly archived preprints on Zenodo~\cite{op2026_01,op2026_01b,op2026_01c,op2026_01d,op2026_01e,op2026_03,op2026_06,op2026_07,op2026_08,op2026_09,op2026_10,op2026_13}, organized across \ValClusterFamilies{} algebraic and operator families.
+The present article is explicitly a \textbf{program overview}: it indexes the \ValClusterPublishedStudies{} preprints, clarifies the exact relationships and structural differences among the models, records compact exact boundary observations within each family, and lists five falsifiable open problems.
+
+\paragraph{A family of related directed lattices.}
+The core setting of the program is the directed acyclic octant $\Z_{\ge 0}^3$ with unit steps $e_x=(1,0,0)$, $e_y=(0,1,0)$, $e_z=(0,0,1)$ and the body-diagonal step $(1,1,1)$.
+In the standard face-centered cubic (FCC) embedding of $\Z^3$ generated by three $60^\circ$ basis vectors of the tetrahedral--octahedral honeycomb (the Octet Truss), the unit cube $[0,1]^3$ maps to a primitive rhombohedron partitioned into two regular tetrahedra and one central regular octahedron.
+The step $(1,1,1)$ is \emph{not} an edge or face diagonal of the isolated octahedron; it is the long body diagonal of the primitive rhombohedron, joining its opposite vertices across the two tetrahedra and the central octahedral void.
+Throughout the program, ``octahedral coupling'' refers specifically to this body-diagonal term $-\alpha V(i-1,j-1,k-1)$ (and its operator lifts).
+Three studies generalize or restrict this base geometry and are marked explicitly in Table~\ref{tab:master_dictionary}: \texttt{OP-2026-06}~\cite{op2026_06} studies a unitary walk on the $(2+1)$D directed cubic lattice \emph{without} a $(1,1,1)$ step; \texttt{OP-2026-01E}~\cite{op2026_01e} extends the scalar recurrence to arbitrary dimension $d \ge 3$; and \texttt{OP-2026-10}~\cite{op2026_10} treats impartial games on $d \ge 3$ odd piles.
+
+\paragraph{Epistemic labels and review status.}
+Each mathematical statement below carries an explicit label: \textbf{[KNOWN LEMMA]} (established in the literature, cited and symbolically checked), \textbf{[THEOREM]} (proved analytically), \textbf{[REMARK]} (compact exact observation), \textbf{[COMPUTATIONAL]} (verified numerically or in exact arithmetic to a stated horizon), or \textbf{[CONJECTURE] / [OPEN]} (falsifiable open problem).
+Because the \ValClusterPublishedStudies{} underlying documents are self-archived preprints, their synthesized results remain subject to independent external peer review.
+
+% ============================================================================
+\newpage
+\section{Master Dictionary of the Six Families and Twelve Preprints}
+\label{sec:dictionary}
+
+Table~\ref{tab:master_dictionary} indexes all \ValClusterPublishedStudies{} preprints across Families I--VI, including their Concept DOIs and geometric domain notes.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Master dictionary of the \ValClusterPublishedStudies{} Zenodo preprints in \texttt{Octet-Pascal-Research} across \ValClusterFamilies{} algebraic families.} All Concept DOIs (prefix \texttt{10.5281/}) were verified live via DataCite. Domain exceptions from the base 3D $(1,1,1)$-coupled lattice are marked explicitly.}
+\label{tab:master_dictionary}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Fam.} & \textbf{Study ID} & \textbf{Algebra / Domain} & \textbf{Core Model / Equation} & \textbf{Key Threshold / Result} & \textbf{Concept DOI} \\
+\midrule
+I & \texttt{OP-2026-01}~\cite{op2026_01} & $(\Z,+,\times)$ scalar (3D) & $G_\alpha=(1-e_1+\alpha e_3)^{-1}$ & $\alpha_c=4$; Franel $F_m$; Lucas fractals mod $p$ & \texttt{zenodo.25465861} \\
+I & \texttt{OP-2026-01B}~\cite{op2026_01b} & ACSV smooth + uniform (3D) & $C_\alpha(m)=[x^my^mz^m]G_\alpha$; $\alpha=4+\kappa/m^2$ & Global minimality ($\alpha>4$); $\mathcal{F}(\kappa)$; $\pi\sqrt{3}$ law & \texttt{zenodo.25466122} \\
+I & \texttt{OP-2026-01C}~\cite{op2026_01c} & Picard--Fuchs \& Mahler (3D) & $\mathcal{L}_\alpha(t,\theta_t)$; $m(\alpha)$ & Elliptic singular collision at $\alpha=4$; $m=\ln|\alpha|$ ($|\alpha|\ge 4$) & \texttt{zenodo.25501660} \\
+I & \texttt{OP-2026-01D}~\cite{op2026_01d} & $p$-adic \& Hankel (3D) & $C_\alpha(p^rm)$, real zeros, $H_n(\alpha)$ & Supercongruences $\pmod{p^{3r},p^{2r}}$; $6^n\mid H_n$ & \texttt{zenodo.25541019} \\
+I & \texttt{OP-2026-01E}~\cite{op2026_01e} & Catalan / $\mathbb{F}_p$ \emph{($d\ge 3$)} & Mirror planes \& $p$-adic valuation & Shielding \& Catalan--Octet divisibility ($d\ge 3$) & \texttt{zenodo.25627288} \\
+\midrule
+II & \texttt{OP-2026-03}~\cite{op2026_03} & $3\times 3$ companion on $\T^2$ & $\lambda^3 - S(\mathbf{k})\lambda^2 + \alpha e^{-i(k_x+k_y)}=0$ & Steiner deltoid $\alpha\in[-4/27,4]$; 6 EP2, 3 $M$, 2 $K,K'$, 1 $\Gamma$ & \texttt{zenodo.25595735} \\
+III & \texttt{OP-2026-06}~\cite{op2026_06} & $U(3)$ + flux \emph{(no $(1,1,1)$)} & 3-state chiral DTQW on $(2+1)$D cubic lattice & Exact $3q\times 3q$ magnetic Bloch cell ($\Phi=2\pi p/q$) & \texttt{zenodo.25635707} \\
+II/III & \texttt{OP-2026-13}~\cite{op2026_13} & Briggs--Bers + $U(3q)$ & Perturbation fronts \& DTQW cones & Conic inscribed-disk plateaus \& directional cones & \texttt{zenodo.25637299} \\
+\midrule
+IV & \texttt{OP-2026-07}~\cite{op2026_07} & Inverse $\alpha_{i,j,k}\in\{0,1\}$ (3D) & Forward shadow $V_{\boldsymbol{\alpha}}|_{\mathcal{B}_N}$ & Exact nonlinear peeling vs.\ Born MILP (full base) & \texttt{zenodo.25641576} \\
+\midrule
+V & \texttt{OP-2026-08}~\cite{op2026_08} & $TL_3(d)\cong\C\oplus M_2(\C)$ (3D) & $(\rho(\sigma_1),\rho(\sigma_2),\mathbf{1})$; $\kappa_A$ vs.\ $\kappa_B$ & Model~A: 3 GRZ cubics; Model~B: irreducible quintic $P_5$ & \texttt{zenodo.25612085} \\
+\midrule
+VI & \texttt{OP-2026-09}~\cite{op2026_09} & Tropical $(\min,+)$ (3D) & Directed FPP with diagonal cost $c$ & Tropical shockwave $c_c=3$ \& $(2+1)$D KPZ scaling & \texttt{zenodo.25654128} \\
+VI & \texttt{OP-2026-10}~\cite{op2026_10} & \texttt{mex} \emph{($d\ge 3$ odd piles)} & $s$-bounded odd-pile diagonal Nim & Exact 2-adic $\mathcal{P}$-preservation ($k\in\{1,3,5,7\}$) & \texttt{zenodo.25651906} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Family I: Scalar GRZ Lattice, Uniform ACSV, and the $e_2 \leftrightarrow e_3$ Reduction}
+\label{sec:family1}
+
+The scalar family centers on the three-dimensional Gillis--Reznick--Zeilberger (GRZ) rational function~\cite{askey1972rational,gillis1983positivity,pemantle2013acsv,melczer2021invitation},
+\begin{equation}
+  G_\alpha(x,y,z) = \frac{1}{1 - (x+y+z) + \alpha xyz} = \sum_{i,j,k\ge 0} V_\alpha(i,j,k)\,x^i y^j z^k,
+  \label{eq:grz}
+\end{equation}
+whose global non-negativity at $\alpha = 4$ is classical~\cite{gillis1983positivity,kauers2008experiments,straub2008szego,scott2014completeness,straub2015diagonals,pillwein2019grz}, and whose critical diagonal $C_4(m) = V_4(m,m,m)$ coincides with the Franel numbers $F_m = \sum_{k=0}^m \binom{m}{k}^3$~\cite{franel1894}.
+Across Family~I, the archived preprints establish: the global positivity boundary $\alpha \le 4$ and modular Lucas fractals (\texttt{OP-2026-01}~\cite{op2026_01}); smooth and uniform ACSV asymptotics (\texttt{OP-2026-01B}~\cite{op2026_01b}); Picard--Fuchs differential equations, elliptic singular fiber collision at $\alpha=4$, and logarithmic Mahler measure $m(\alpha)=\ln|\alpha|$ for $|\alpha|\ge 4$ (\texttt{OP-2026-01C}~\cite{op2026_01c}); $p$-adic supercongruence regimes $\pmod{p^{3r}}$ at $\alpha\in\{0,4\}$ versus $\pmod{p^{2r}}$ at $\alpha\in\{1,2,3\}$ together with exact Hankel divisibility $6^n\mid H_n(\alpha)$ (\texttt{OP-2026-01D}~\cite{op2026_01d}); and $d$-dimensional mirror-plane shielding and Catalan--Octet divisibility (\texttt{OP-2026-01E}~\cite{op2026_01e}).
+
+\subsection{Asymptotic Transition in \texttt{OP-2026-01B} and Exact Closure of $a_1(m)$}
+
+For the central diagonal $C_\alpha(m) = V_\alpha(m,m,m)$, \texttt{OP-2026-01B}~\cite{op2026_01b} develops three results:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Global complex minimality and smooth ACSV ($\alpha > 4$) [THEOREM]:} Parametrizing $\alpha = (1+3r)/r^3$ with $r = -t_3(\alpha) \in (0,1)$, $\rho(\alpha) = r/\sqrt{1+3r} < 1/2$, and $\cos\theta(\alpha) = \sqrt{1+3r}/2$, the singular variety $\mathcal{V}_\alpha$ meets $\overline{D(\rho,\rho,\rho)}$ solely at $(t_1,t_1,t_1)$ and $(t_2,t_2,t_2)$ with ridge-detachment gap $1 - \frac{1+r}{\sqrt{1+3r}} \sim \frac{\alpha-4}{72}$. Writing the oscillating asymptotic rigorously (avoiding ``$\sim$'' near cosine zeros),
+  \begin{equation}
+    C_\alpha(m) = \frac{\rho(\alpha)^{-(3m+1)}}{\pi\sqrt{3}\,m}\Bigl[\cos\!\bigl((3m+1)\theta(\alpha)\bigr) + o(1)\Bigr] \qquad (\alpha > 4).
+    \label{eq:01b_osc}
+  \end{equation}
+  \item \textbf{Uniform convergence in the critical window [THEOREM]:} In $\alpha = 4 + \kappa/m^2$, $m\cdot 8^{-m} C_{4+\kappa/m^2}(m) \to \mathcal{F}(\kappa) = \frac{2}{\pi\sqrt{3}}\cos(\frac{\sqrt{3\kappa}}{2})$ ($\kappa \ge 0$) / $\cosh(\frac{\sqrt{3|\kappa|}}{2})$ ($\kappa < 0$) uniformly on every compact $K \subset \C$ via GRZ positivity ($a_p(m) \ge 0$), a four-term $p$-recurrence from the ${}_3F_2$ ODE, Franel monotonicity bounds, and the Weierstrass $M$-test.
+  \item \textbf{Diagonal $\pi\sqrt{3}$ law and Hurwitz zeros [THEOREM]:} Setting $n_{\mathrm{diag}}(\alpha) = 3\min\{m\ge 1: C_\alpha(m)<0\}$, $\lim_{\alpha\to 4^+} n_{\mathrm{diag}}(\alpha)\sqrt{\alpha-4} = \pi\sqrt{3}$, $\limsup_{\alpha\to 4^+} n_{\mathrm{neg}}(\alpha)\sqrt{\alpha-4} \le \pi\sqrt{3}$, and the rescaled zeros converge to $\kappa_j = (2j-1)^2\pi^2/3$. The matching 3D lower bound $\liminf n_{\mathrm{neg}}\sqrt{\alpha-4} \ge \pi\sqrt{3}$ remains \textbf{[CONJECTURE]}.
+\end{enumerate}
+
+In \texttt{OP-2026-01B} v1.1, the base case $a_1(m) = \frac{m^2}{3}(F_m + F_{m-1})$ was verified via an order-$3$ D-finite recurrence whose certificate was only computational, and the finite base range $1 \le m \le 40$ was checked in 40-digit \texttt{mpmath}.
+Lemma~\ref{lem:01b_closure} closes both points cleanly (to be incorporated in a subsequent Zenodo revision of \texttt{OP-2026-01B}):
+
+\begin{lemma}[Direct Proof of $a_1(m)$ and Exact-Rational Closure for $m \le \ValNoteZeroOnebExactRationalMMax$ \textbf{[THEOREM]}]
+\label{lem:01b_closure}
+Let $C_\alpha(m) = \sum_{k=0}^m (-\alpha)^k \frac{(3m-2k)!}{k!((m-k)!)^3}$ and $a_p(m) = [x^{m-p}y^{m-p}z^{m-p}]G_4^{p+1}$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+  \item For every integer $m \ge 1$, $a_1(m) = -\partial_\alpha C_\alpha(m)\big|_{\alpha=4} = \frac{m^2}{3}(F_m + F_{m-1})$.
+  \item Using the rational bounds $\pi < \frac{355}{113}$ and $\sqrt{3} < \frac{1732051}{10^6}$ (so $c_\infty = \frac{2}{\pi\sqrt{3}} > c_\infty^{\mathrm{low}} := \frac{2\cdot 113\cdot 10^6}{355\cdot 1732051}$), the inequality $A_{m,p} := m\cdot 8^{-m} m^{-2p} a_p(m) < c_p^{\mathrm{low}} := c_\infty^{\mathrm{low}}\frac{(3/4)^p}{(2p)!} < c_p$ holds in pure exact rational arithmetic for all \ValNoteZeroOnebExactRationalTotalPairs{} pairs $(m,p)$ with $1 \le m \le \ValNoteZeroOnebExactRationalMMax$ and $0 \le p \le m$ (maximum ratio $\fix{\ValNoteZeroOnebExactRationalMaxRatioToCpLow}$ at $(40,1)$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Differentiating $C_\alpha(m)$ at $\alpha = 4$, setting $m = M+1$ and $k = j+1$, and splitting $(3M+1-2j) = (3M+1) - 2j$ gives $a_1(M+1) = (3M+1)F_M + 8a_1(M)$ with $a_1(0) = 0$. Substituting $a_1(m) = \frac{m^2}{3}(F_m + F_{m-1})$ by induction and multiplying by $3$ reduces identically (symbolic residual \ValNoteZeroOnebAOneSymbolicFranelDiff{}) to the classical Franel recurrence $(M+1)^2 F_{M+1} = (7M^2+7M+2)F_M + 8M^2 F_{M-1}$~\cite{franel1894}.
+(b) Verified in exact \texttt{fractions.Fraction} arithmetic in \texttt{scripts/verify\_overview\_notes.py} (with direct integer checks of $a_1(m)$ through $m = \ValNoteZeroOnebAOneExactCheckedMMax$).
+\end{proof}
+
+\subsection{The Dual $e_2$ Channel and Its Known M\"obius Reduction to $e_3$}
+
+Considering the dual-fluorite recurrence $G_{1,\beta,0}(x,y,z) = (1 - e_1 - \beta e_2)^{-1}$ ($e_2 = xy+yz+zx$), let $\beta_{\mathrm{pos}} := \inf\{\beta\in\R : [x^iy^jz^k]G_{1,\beta,0} \ge 0\ \forall i,j,k\}$ be the global Taylor-positivity threshold and let $\beta_{\mathrm{layer}} := -3/4$ be the discriminant threshold of the layer sum $S_O(n) = [t^n](1-3t-3\beta t^2)^{-1}$.
+
+\begin{lemma}[M\"obius Reduction $e_2 \leftrightarrow e_3$ and Szeg\H{o} Threshold \textbf{[KNOWN LEMMA]}]
+\label{lem:mobius}
+For $\beta = s^2 - 1$ ($s > 0$), the M\"obius substitution $x_i \mapsto \frac{x_i/s}{1 - (1 - 1/s)x_i}$ ($i=1,2,3$) with prefactor $\prod_{i=1}^3(1 - (1 - 1/s)x_i)^{-1}$ maps $G_{1,\beta,0}(x,y,z)$ identically (symbolic residual \ValNoteZeroTwoMobiusSymbolicDiff{}) to $G_{1,0,\alpha}(x,y,z)$ with
+\begin{equation}
+  \alpha(s) = 2 - \frac{3}{s} + \frac{1}{s^3}.
+  \label{eq:mobius}
+\end{equation}
+At $s = 1/2$ ($\beta = -3/4$), \eqref{eq:mobius} gives $\alpha = \ValNoteZeroTwoAlphaAtSHalf$ (Askey--Gasper / GRZ), corresponding to the positivity-preserving operator $T_{1/2}$ of Kauers--Zeilberger~\cite{kauers2008experiments} and the two-parameter analysis of Straub~\cite{straub2008szego}, while rescaling $x_i \mapsto 2x_i/3$ converts $3(1 - e_1 + \frac{3}{4}e_2) = 3 - 2e_1 + e_2$ into Szeg\H{o}'s 1933 rational function.
+Expanding $G_{1,\beta,0} = \sum_{n\ge 0} (\beta + \frac{3}{4})^n e_2^n G_{1,-3/4,0}^{n+1}$ for $\beta > -3/4$ and noting sign changes of $S_O(n)$ for $\beta < -3/4$ yields $\beta_{\mathrm{pos}} = \beta_{\mathrm{layer}} = -3/4$.
+\end{lemma}
+
+\begin{remark}[Degenerate boundary $\beta = -1$ \textbf{[REMARK]}]
+At $s = 0$ ($\beta = -1$), the identity $1 - e_1 + e_2 + \alpha e_3 = (1-x)(1-y)(1-z) + (1+\alpha)xyz$ (symbolic residual \ValNoteZeroTwoBetaMinusOneIdentityDiff{}) gives $V_{1,-1,\alpha}(i,j,k) = \sum_{r=0}^{\min(i,j,k)} (-1-\alpha)^r \binom{i}{r}\binom{j}{r}\binom{k}{r}$.
+At $\alpha=0$, its central diagonal $C_O(m) := V_{1,-1,0}(m,m,m)$ specializes to Dixon's alternating cube sum $C_O(2m+1)=0$, $C_O(2m)=(-1)^m(3m)!/(m!)^3$ (OEIS \texttt{A006480}, checked through $m = \ValNoteZeroTwoDixonDiagonalCheckedMMax$).
+Because \eqref{eq:mobius} mixes off-diagonal terms, any deeper diagonal study of $G_{1,\beta,0}$ should be benchmarked against~\cite{straub2008szego,straub2015diagonals}.
+\end{remark}
+
+% ============================================================================
+\section{Families II and III: Spectral Structure, Unitary Walks, and Absorbing-Sink Limits}
+\label{sec:family23}
+
+Re-indexing $t = i+j+k$ as discrete time and $(x,y)=(i,j)$ as spatial coordinates maps the scalar recurrence to a $(2+1)$D evolution with three-step memory.
+Three preprints develop this sector against the background of non-Hermitian exceptional-point theory~\cite{kato1995,heiss2012}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Non-Hermitian dispersion (\texttt{OP-2026-03}~\cite{op2026_03}):} Over the Brillouin torus $\mathbf{k}\in\T^2 = [-\pi,\pi)^2$, the $3\times 3$ companion transfer matrix $T(\mathbf{k};\alpha)$ has characteristic polynomial $\lambda^3 - S(\mathbf{k})\lambda^2 + \alpha e^{-i(k_x+k_y)} = 0$ with $S(\mathbf{k}) = 1 + e^{-ik_x} + e^{-ik_y}$. Factoring the discriminant as $\Delta = c\,\tDelta$ ($\tDelta = 4S^3 - 27\alpha e^{-i(k_x+k_y)}$) and mapping $z(\mathbf{k})^3 = S(\mathbf{k})^3 e^{i(k_x+k_y)}$ onto the Steiner deltoid yields a closed-form, explicit classification for this model (\textbf{[THEOREM]}): for $\alpha \neq 0$, all exceptional points lie on the three $S_3$-symmetry lines and within $\alpha\in[-4/27, 4]$, comprising $6$ isolated EP2s for $\alpha\in(-4/27,0)\cup(0,4)$ ($|\lambda_{\mathrm{EP}}|/|\lambda_3|=2$), $3$ EP2s at $M$ ($\alpha=-4/27$), and $1$ EP2 at $\Gamma$ ($\alpha=4$). Four precision notes apply: (i) Jordan defectiveness is automatic for any companion matrix; (ii) at $\alpha=0$, the recurrence drops to first order and the $3\times 3$ lift introduces a \emph{continuum of artificial $\lambda=0$ EP2s} on $\T^2\setminus\{K,K'\}$ alongside two nilpotent EP3s at $K,K'$; (iii) the vorticities $\nu(K)=-3/2$ and $\nu(K')=+3/2$ hold strictly as the $\alpha\to 0$ limit of three equal-sign EP2s enclosed by a fixed loop around $K$ or $K'$ (not as a band charge at $\alpha=0$, where $\Delta \equiv 0$); and (iv) using uniform pairwise-separation conventions, the Puiseux splittings are $|\lambda_1-\lambda_2| = (2/\sqrt{3})\epsilon^{1/2}$ at $\Gamma$ ($\alpha=4-\epsilon$), $2\epsilon^{1/2}$ at $M$ ($\alpha=-4/27+\epsilon$), and $\sqrt{3}\,\epsilon^{1/3}$ at $K,K'$ ($\alpha=\epsilon>0$, modulus $|\lambda_m|=\epsilon^{1/3}$).
+  \item \textbf{Unitary quantum walk (\texttt{OP-2026-06}~\cite{op2026_06}):} Studies a three-state chiral discrete-time quantum walk in $U(3)$ with uniform plaquette Peierls flux $\Phi = 2\pi p/q$ on the $(2+1)$D directed cubic lattice (without a $(1,1,1)$ step), reducing the magnetic Bloch operator exactly to a $3q\times 3q$ unitary cell.
+  \item \textbf{Fronts and cones (\texttt{OP-2026-13}~\cite{op2026_13}):} Connects \texttt{OP-2026-03} and \texttt{OP-2026-06}, analyzing Briggs--Bers perturbation fronts, Baryshnikov--Pemantle~\cite{baryshnikov2011quadratic} conic inscribed-disk plateaus, and directional group-velocity cones of the $U(3q)$ walk.
+\end{itemize}
+
+\begin{remark}[Absorbing-sink spectral limits \textbf{[REMARK]}]
+\label{rem:op11}
+For the rescaled evolution $\tilde{\psi}(t,x,y) = 3^{-t}\psi(t,x,y)$ on an $L\times L$ domain with an absorbing core $\mathcal{H}$ of radius $R_H$ and matrix pencil $P(\lambda) = \lambda^3 - \lambda^2 A + \frac{\alpha}{27}B$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+  \item Under open or non-reflecting absorbing outer boundaries, ordering exterior sites by $x+y$ makes $A$ lower triangular with diagonal $1/3$ and $B$ strictly lower triangular. The transfer matrix $\mathbf{M}(\alpha,R_H)$ is therefore block lower-triangular with local characteristic polynomial $\lambda^2(\lambda-1/3)=0$: its spectrum is identically $\{1/3, 0\}$ for all $\alpha$ and $R_H$ (verified on $L=6$ to error \ValNoteOneOneOpenBoundarySpectrumMaxErr{}). Non-trivial sink resonances require feedback (reflecting boundaries or backward hops), i.e., a different operator.
+  \item On the periodic $L\times L$ torus at $\alpha=4, \lambda=2/3$, writing $A = \frac{1}{3}(T_x+T_y+I)$ and $B = T_xT_y$ gives
+  \begin{equation}
+    P(2/3) = \frac{4}{27}(I - T_x)(I - T_y).
+    \label{eq:P23}
+  \end{equation}
+  Every function $f(x)+g(y)$ lies in $\ker P(2/3)$, yielding geometric multiplicity $2L-1$ without a sink and large surviving nullspaces with a sink (for $L=18$: $\dim\ker P(2/3) = \ValNoteOneOneTorusLOneEightNullitiesRHZero, \ValNoteOneOneTorusLOneEightNullitiesRHTwo, \ValNoteOneOneTorusLOneEightNullitiesRHFour$ at $R_H=0,2,4$). Hence $\lambda=2/3$ on the torus is a highly degenerate eigenspace rather than an isolated two-mode EP2.
+\end{enumerate}
+\end{remark}
+
+% ============================================================================
+\section{Family IV: Inverse Defect Reconstruction and Partial-Boundary Limits}
+\label{sec:family4}
+
+In \texttt{OP-2026-07}~\cite{op2026_07}, the scalar coupling is promoted to a binary defect field $\boldsymbol{\alpha}\in\{0,1\}^K$ over the $K=\binom{N}{3}$ interior sites $\mathcal{I}_N$, observed via the exact integer residual shadow $\mathbf{y} = V_0|_{\mathcal{B}_N} - V_{\boldsymbol{\alpha}}|_{\mathcal{B}_N}$ on the full base $\mathcal{B}_N$ ($M=\binom{N-1}{2}$ nodes).
+The study characterizes exact nonlinear coupling between defects (strictly under $\mathbf{r}_1 < \mathbf{r}_2$) and compares linearized Born MILP against exact nonlinear iterative peeling.
+
+\begin{remark}[Noiseless integer partial-boundary limits \textbf{[REMARK]}]
+\label{rem:op12}
+Restricting observations to a non-empty base subregion $A \subseteq \mathcal{B}_N$ yields the projected Born dictionary $A_{\mathrm{sub}} = P_A G$ ($G_{\mathbf{r},\mathbf{b}} = V_0(\mathbf{b}-\mathbf{1})V_0(\mathbf{r}-\mathbf{b})$) and causal cone $\mathcal{W}_{\mathrm{causal}}(A) = \{\mathbf{b}\in\mathcal{I}_N : \exists\,\mathbf{r}\in A,\ \mathbf{b}\le \mathbf{r}\}$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+  \item For every $\mathbf{r}\in A \subseteq \mathcal{B}_N \subseteq \mathcal{I}_N$, the column $\mathbf{b}=\mathbf{r}$ of $A_{\mathrm{sub}}$ equals $V_0(\mathbf{r}-\mathbf{1})\,\mathbf{e}_{\mathbf{r}}$, so $\operatorname{rank}(A_{\mathrm{sub}}) = |A|$ identically for every $A$.
+  \item Since $(1,1,1) \le \mathbf{r}$ for all $\mathbf{r}\in\mathcal{B}_N$, the penetration depth is identically $z_{\max}(\mathcal{W}_{\mathrm{causal}}(A)) = N-3$ and causal superadditivity vanishes identically ($\Delta\mathcal{W}_{\mathrm{causal}} = 0$).
+  \item In the computed cases at $N=\ValNoteOneTwoN$ ($K=\ValNoteOneTwoK$, $M=\ValNoteOneTwoM$), exact single-defect integer identifiability $\mathcal{W}_1^{\Z}(A)$ coincides with $\mathcal{W}_{\mathrm{causal}}(A)$: central disks $R=1,2,3$ ($|A|=\ValNoteOneTwoSubregionsDiskROneNodes, \ValNoteOneTwoSubregionsDiskRTwoNodes, \ValNoteOneTwoSubregionsDiskRThreeNodes$) give $|\mathcal{W}_1^{\Z}| = |\mathcal{W}_{\mathrm{causal}}| = \ValNoteOneTwoSubregionsDiskROneWCausal, \ValNoteOneTwoSubregionsDiskRTwoWCausal, \ValNoteOneTwoSubregionsDiskRThreeWCausal$, and the corner patch $L_A=3$ ($|A|=\ValNoteOneTwoSubregionsCornerLThreeNodes$) gives $\ValNoteOneTwoSubregionsCornerLThreeWCausal$ (all with $z_{\max}=\ValNoteOneTwoSubregionsDiskROneZMax$).
+\end{enumerate}
+Non-trivial partial-boundary recovery transitions therefore require breaking exact integer precision (noise, finite bit-depth, or modular residues $\pmod p$).
+\end{remark}
+
+% ============================================================================
+\section{Family V: Non-Commutative $B_3 / TL_3(d)$ Lifts}
+\label{sec:family5}
+
+In \texttt{OP-2026-08}~\cite{op2026_08}, the three lattice edges are assigned $(\rho(\sigma_1), \rho(\sigma_2), \mathbf{1})$ in the Temperley--Lieb algebra $TL_3(d)$~\cite{temperley_lieb_1971} ($d=-A^2-A^{-2}$) via the Kauffman bracket representation of $B_3$~\cite{kauffman_1987} (a modeling choice breaking $S_3$ symmetry to $X\leftrightarrow Y$; the Markov trace sum $Q_m(A)$ is not writhe-normalized and is not a link invariant).
+Via $TL_3(d) \cong \C \oplus M_2(\C)$ ($d^2\neq 1$), the one-dimensional quotient $\pi_1$ reduces to a rescaled scalar GRZ control with $\alpha_{\mathrm{eff}}(t) = (t+t^{-1})^2/t$ ($t=A^2$), refuting the heuristic that $d=+2$ ($t=-1$) corresponds to $\alpha_c=+4$ (instead $\alpha_{\mathrm{eff}}(-1)=-4$, whereas $\alpha_{\mathrm{eff}}=+4$ solves $(t-1)(t^3-3t^2-t-1)=0$).
+
+Inside the two-dimensional cell module $\pi_2$, contrasting the central scalar coupling $\kappa_A = d^2\mathbf{1}$ (Model~A) against the ideal non-scalar coupling $\kappa_B = d(e_1+e_2)$ (Model~B) yields two exact algebraic results (\textbf{[THEOREM]}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Model~A critical collapse:} After $X=Ax, Y=Ay, Z=z$, all generic diagonal critical points of $D_A(X,Y,Z;t)$ collapse to three rescaled copies of $1 - 3s + \alpha s^3 = 0$ (two symmetric branches $X=Y$ and one non-symmetric branch $X\neq Y$ whose coupling $\beta(t) = (t+t^{-1})^2/(1+t^{-2}+t^{-4})$ has its pole at $d=\pm 1$).
+  \item \textbf{Model~B irreducible quintic:} On $X=Y$, $D_B$ factors into two GRZ-type branches, whereas eliminating $(X+Y,XY)$ on $X\neq Y$ yields the exact irreducible quintic over $\Q(t)[Z]$,
+  \begin{equation}
+    P_5(t,Z) = t(t^4+t^2+1)(1-3Z) - (t^2+1)(t^6+4t^4+2t^2+1)Z^3 + t^3(t^2+1)^2 Z^4(Z-1) = 0.
+    \label{eq:P5}
+  \end{equation}
+\end{enumerate}
+
+\begin{remark}[Conditional asymptotics and non-smooth singular locus of $D_B$ \textbf{[REMARK]}]
+\label{rem:op08}
+Two limitations accompany \texttt{OP-2026-08}:
+(i) Because ACSV minimality is not proved unconditionally for $D_A$ or $D_B$, the critical-point values of Corollary~3.4 ($\mu = 16$ and $\Delta\mu'(-1)=64$ at $t=-1$; $\mu = 135/4$ at $t=\pm i$) are proved properties of candidate critical branches, while their dominance over the true growth of $Q_m^{(2)}(t)$ is supported numerically through $m_{\max}=46$ (\textbf{[COMPUTATIONAL]} / \textbf{[CONJECTURE]}).
+(ii) Subtracting the two symmetric factors of $D_B(X,X,Z;t)$ exposes a non-smooth intersection locus,
+\begin{equation}
+  \ValNoteZeroEightLocusEquation,
+  \label{eq:db_nonsmooth}
+\end{equation}
+along which both $D_B = 0$ and $\nabla_{(X,Y,Z)} D_B = \mathbf{0}$ identically in $\Q(t)[Z]$. Although these non-smooth points give subdominant rates ($\approx 2.5$--$9.5$ at $t=1,2$, well below the $P_5$ rates $30.96$ and $27.38$), any rigorous ACSV proof for Model~B---especially for complex $t$---must treat \eqref{eq:db_nonsmooth} via non-smooth ACSV methods.
+\end{remark}
+
+% ============================================================================
+\section{Family VI: Tropical Semiring $(\min,+)$ and Bounded Diagonal Nim (\texttt{mex})}
+\label{sec:family6}
+
+Replacing $(\Z,+,\times)$ by idempotent or combinatorial-game operations produces two distinct exact thresholds:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Tropical first-passage percolation (\texttt{OP-2026-09}~\cite{op2026_09}):} Over $(\min,+)$ with body-diagonal shortcut cost $c$, directed first-passage percolation exhibits an exact tropical shockwave / depinning threshold at $c_c = 3$ (the cost of three unit steps), separating lower-tail depinning scaling from $(2+1)$D KPZ fluctuations~\cite{kpz1986_growth} across $c \lessgtr 3$.
+  \item \textbf{Step-bounded odd-pile diagonal Nim (\texttt{OP-2026-10}~\cite{op2026_10}):} Consider the impartial game~\cite{bouton1901nim,sprague1935,grundy1939,guy1956gvalues} on $d \ge 3$ odd piles in which a player may remove $r \in \{1,\dots,s\}$ tokens either from a single pile or simultaneously from all $d$ piles (equal diagonal move $(r,\dots,r)$). Bounding single-pile moves by $s$ is essential: in unbounded single-pile Nim with $d$ odd, $\mathcal{P}$-positions are preserved identically for all $s$~\cite{duchene2009geometrical,li2021oddwythoff}. Let $\mathcal{P}_{d,s}$ denote the $\mathcal{P}$-positions of this game and let $\mathcal{Q}_{d,s} := \{(x_1,\dots,x_d)\in\Z_{\ge 0}^d : \bigoplus_{j=1}^d (x_j \bmod (s+1)) = 0\}$ denote the $\mathcal{P}$-positions of standard $s$-bounded $d$-pile Nim. Writing $s + 1 = k\cdot 2^j$ with $k$ odd, \texttt{OP-2026-10} proves exact 2-adic preservation: $\mathcal{P}_{d,s} = \mathcal{Q}_{d,s} \iff k \in \{1,3,5,7\}$, while the full Sprague--Grundy function~\cite{sprague1935,grundy1939} matches $s$-bounded Nim identically iff $k = 1$.
+\end{itemize}
+
+% ============================================================================
+\section{Open Problems and Future Directions}
+\label{sec:open}
+
+The program leaves five cleanly posed, falsifiable open problems:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{External peer review and 3D lower bound for \texttt{OP-2026-01B} [OPEN]:} Publish a revised version of \texttt{OP-2026-01B} incorporating Lemma~\ref{lem:01b_closure}, obtain independent specialist verification of its global minimality and polynomial-induction bounds, and resolve the full-3D sign-nucleation lower bound $\liminf_{\alpha\to 4^+} n_{\mathrm{neg}}(\alpha)\sqrt{\alpha-4} \ge \pi\sqrt{3}$ (Conjecture~5.3 of~\cite{op2026_01b}).
+  \item \textbf{Formal algebraic reducibility criterion [OPEN]:} Model~A vs.\ Model~B in \texttt{OP-2026-08} provides a concrete example where a scalar coupling preserves GRZ-cubic critical equations while a non-scalar coupling breaks them via $P_5(t,Z)$, but that contrast depends on the edge assignment $(\rho(\sigma_1),\rho(\sigma_2),\mathbf{1})$. Formulating a precise definition of reduction for algebra-valued lattice recurrences and proving a falsifiable criterion (e.g., over $\kappa = a\mathbf{1} + b(e_1+e_2)$ or $TL_n(d)$) remains open.
+  \item \textbf{ACSV minimality and non-smooth analysis for $TL_3(d)$ [OPEN]:} Prove or refute global ACSV minimality for Model~A's relay map and Model~B's quintic branch $P_5(t,Z)$, incorporating the non-smooth singular locus \eqref{eq:db_nonsmooth}.
+  \item \textbf{Noisy, finite-precision, or modular partial-boundary tomography [OPEN]:} Extending Remark~\ref{rem:op12}, test whether partial-base observations $A \subset \mathcal{B}_N$ under noise, finite bit-depth, or modular reduction $\pmod p$ exhibit a non-trivial identifiability phase transition in $|A|$.
+  \item \textbf{Program spin-offs [OPEN]:} Non-Abelian $SU(2)$ lattice gauge quantum walks generalizing \texttt{OP-2026-06}; complex-$\alpha$ EP3 braiding extending \texttt{OP-2026-03}; elliptic sunrise/Feynman integral period links from \texttt{OP-2026-01C}; and general-$(m,r)$ Dwork-crystal proofs of the $\pmod{p^{2r}}$ supercongruences of \texttt{OP-2026-01D}.
+\end{enumerate}
+
+% ============================================================================
+\section*{Verification and Declarations}
+\noindent\textbf{Computational verification.} All exact symbolic and rational checks in Lemma~\ref{lem:01b_closure}, Lemma~\ref{lem:mobius}, Remark~\ref{rem:op11}, Remark~\ref{rem:op12}, and Remark~\ref{rem:op08} are implemented in \texttt{scripts/verify\_overview\_notes.py} and pass \texttt{pytest} ($5/5$ overview tests and $16/16$ shared cluster regression tests, $21/21$ PASS). All \ValClusterPublishedStudies{} Zenodo Concept DOIs were verified live via DataCite, and archived artifacts are hashed in \texttt{publication/manifest.json}. \\
+\noindent\textbf{AI-assistance disclosure.} Drafting, code generation, and internal adversarial checks (including the four-line proof of Lemma~\ref{lem:01b_closure}(a)) were performed with AI assistance and verified through deterministic symbolic and exact-arithmetic test suites. These checks are internal quality controls and do \emph{not} constitute independent human peer review. \\
+\noindent\textbf{Funding and conflicts of interest.} Independent self-funded research with no external funding or competing financial interests. Released under CC-BY-4.0.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
