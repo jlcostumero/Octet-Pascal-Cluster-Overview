@@ -1,6 +1,6 @@
 {
   "study_id": "OP-2026-FIN",
-  "generated_at_utc": "2026-12-27T18:42:21.701175+00:00",
+  "generated_at_utc": "2026-12-27T20:43:11.526978+00:00",
   "file_count": 17,
   "files": {
     "scripts/__pycache__/verify_overview_notes.cpython-312.pyc": {
@@ -32,12 +32,12 @@
       "bytes": 2147
     },
     "publication/CITATION.cff": {
-      "sha256": "49d85e30e6ae1ce6312be4e1fe4879d146b2483fa0f308332af91df5a10eca59",
-      "bytes": 2029
+      "sha256": "81fbbad1ca315e70b8815577cc1346974c4efa7245ba83dca5327f717f101b9d",
+      "bytes": 2028
     },
     "publication/LICENSE": {
-      "sha256": "c55043a2317ccd8c8689eccb60c54bc3d5a75ad96434de7e2943f45fcb11aad5",
-      "bytes": 1509
+      "sha256": "37e6b43f47c55325c27852de61bb7a751b7db5b39b34a78437595a461c9d385c",
+      "bytes": 1508
     },
     "publication/README.md": {
       "sha256": "f5972dfffddf87458f380e3318e01041e3ad56ec32c21fbe1ce84212df4a6e12",
@@ -52,12 +52,12 @@
       "bytes": 2803
     },
     "publication/paper_op2026_fin.pdf": {
-      "sha256": "cb3aff2bc33d5197d939f789b7b7b95f35adad225c530b865c639095688f0381",
-      "bytes": 194838
+      "sha256": "e5c70e3a536f2a00460257c00f7da0b1f168d091ebe558d192a592c9a7348df2",
+      "bytes": 194594
     },
     "publication/paper_op2026_fin.tex": {
-      "sha256": "5c4f9a56a489b761925395910909de368922965dcbd2034d840eb85034de158c",
-      "bytes": 35762
+      "sha256": "a61cda3f2bcce126578efcb561a9ef89c257d8ba0167785f3f66d631510a3d2c",
+      "bytes": 35761
     },
     "publication/paper_template.tex": {
       "sha256": "d7f539f2dbf803d9ea5c5f5041586f159a1e67ca655a9506c51ff44df374179b",
